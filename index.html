@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <!-- ═══════════════════════════════════════════════════════════
-     PRIMARY SEO — "free home sample collection" removed
+     PRIMARY SEO
 ═══════════════════════════════════════════════════════════ -->
 <title>The Medicare Laboratory &amp; Diagnostic Center | Karachi Lab</title>
 <meta name="description" content="The Medicare Laboratory &amp; Diagnostic Center in Karachi offers blood tests, health packages and home sample collection with fast, accurate reports.">
@@ -16,30 +16,28 @@
 
 <!-- ═══ OPEN GRAPH ═══ -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="The Medicare Laboratory &amp; Diagnostic Center">
+<meta property="og:site_name" content="The Medicare Laboratory">
 <meta property="og:locale" content="en_PK">
 <meta property="og:title" content="The Medicare Laboratory &amp; Diagnostic Center | Karachi Lab">
 <meta property="og:description" content="Blood tests, microbiology, hormone assays and health packages with home sample collection on request. Call or WhatsApp +92 316 2062172 for test rates.">
 <meta property="og:url" content="https://the-medi-lab.vercel.app/">
-<meta property="og:image" content="https://the-medi-lab.vercel.app/images/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://the-medi-lab.vercel.app/images/logo-icon.png">
 <meta property="og:image:alt" content="The Medicare Laboratory &amp; Diagnostic Center – diagnostic laboratory in Karachi">
 
 <!-- ═══ TWITTER CARD ═══ -->
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="The Medicare Laboratory &amp; Diagnostic Center">
 <meta name="twitter:description" content="Blood tests, health packages and home sample collection on request. Call or WhatsApp +92 316 2062172 for test rates.">
-<meta name="twitter:image" content="https://the-medi-lab.vercel.app/images/og-image.jpg">
+<meta name="twitter:image" content="https://the-medi-lab.vercel.app/images/logo-icon.png">
 <meta name="twitter:image:alt" content="The Medicare Laboratory &amp; Diagnostic Center">
 
 <!-- ═══ FAVICONS ═══ -->
-<link rel="icon" href="/images/logo-icon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/images/logo-icon.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/images/logo-icon.png">
 
 <!-- ═══════════════════════════════════════════════════════════
-     JSON-LD — hasOfferCatalog updated (no "free" claim)
-     Replace [INSERT_LAB_ADDRESS], [INSERT_CITY], [INSERT_POSTAL_CODE]
+     JSON-LD STRUCTURED DATA
+     Note: Apna exact streetAddress aur postalCode likhein
 ═══════════════════════════════════════════════════════════ -->
 <script type="application/ld+json">
 {
@@ -49,10 +47,10 @@
       "@type": ["MedicalBusiness", "DiagnosticLab"],
       "@id": "https://the-medi-lab.vercel.app/#lab",
       "name": "The Medicare Laboratory & Diagnostic Center",
-      "alternateName": "The Medi Lab",
+      "alternateName": "The Medicare Laboratory",
       "url": "https://the-medi-lab.vercel.app/",
       "logo": "https://the-medi-lab.vercel.app/images/logo-icon.png",
-      "image": "https://the-medi-lab.vercel.app/images/og-image.jpg",
+      "image": "https://the-medi-lab.vercel.app/images/logo-icon.png",
       "description": "Diagnostic laboratory in Karachi offering blood tests, microbiology cultures, hormone assays and preventive health packages. Home sample collection available on request.",
       "telephone": "+923162062172",
       "email": "info@the-medilab.com",
@@ -61,13 +59,16 @@
       "medicalSpecialty": "Pathology",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "[INSERT_LAB_ADDRESS]",
-        "addressLocality": "[INSERT_CITY]",
+        "streetAddress": "Karachi, Sindh",
+        "addressLocality": "Karachi",
         "addressRegion": "Sindh",
-        "postalCode": "[INSERT_POSTAL_CODE]",
+        "postalCode": "75000",
         "addressCountry": "PK"
       },
-      "areaServed": { "@type": "City", "name": "[INSERT_CITY]" },
+      "areaServed": {
+        "@type": "City",
+        "name": "Karachi"
+      },
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
@@ -96,7 +97,13 @@
         "@type": "OfferCatalog",
         "name": "Home Sample Collection",
         "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Home sample collection on request" } }
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Home sample collection on request"
+            }
+          }
         ]
       }
     },
@@ -104,7 +111,8 @@
       "@type": "WebSite",
       "@id": "https://the-medi-lab.vercel.app/#website",
       "url": "https://the-medi-lab.vercel.app/",
-      "name": "The Medicare Laboratory & Diagnostic Center",
+      "name": "The Medicare Laboratory",
+      "alternateName": "The Medicare Laboratory & Diagnostic Center",
       "publisher": { "@id": "https://the-medi-lab.vercel.app/#lab" },
       "inLanguage": "en-PK"
     },
@@ -158,9 +166,6 @@
 }
 </script>
 
-<!-- ═══════════════════════════════════════════════════════════
-     CRITICAL CSS — inlined. No render-blocking stylesheets.
-═══════════════════════════════════════════════════════════ -->
 <style>
 :root{
   --green:#2d970d;
