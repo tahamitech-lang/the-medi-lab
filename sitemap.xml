@@ -1,113 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/css" href="https://www.xml-sitemaps.com/css/sitemap.css"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- Homepage — the primary, most-updated URL -->
+  <url>
+    <loc>https://the-medi-lab.vercel.app/</loc>
+    <lastmod>2026-01-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://the-medi-lab.vercel.app/images/og-image.jpg</image:loc>
+      <image:title>The Medicare Laboratory &amp; Diagnostic Center, Karachi</image:title>
+    </image:image>
+  </url>
+
+  <!-- Keep only URLs that actually exist on your deploy.
+       Remove any of these if the file is missing. -->
+  <url>
+    <loc>https://the-medi-lab.vercel.app/pages/service.html</loc>
+    <lastmod>2026-01-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
 
   <url>
-       <loc>https://the-medi-lab.vercel.app/</loc>
-       <lastmod>2026-08-01T19:44:57+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>1.0000</priority>
+    <loc>https://the-medi-lab.vercel.app/pages/homecollection.html</loc>
+    <lastmod>2026-01-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
+
   <url>
-       <loc>https://the-medi-lab.vercel.app/index.html</loc>
-       <lastmod>2026-08-01T19:44:57+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.8000</priority>
+    <loc>https://the-medi-lab.vercel.app/pages/healthcheckup.html</loc>
+    <lastmod>2026-01-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
+
   <url>
-       <loc>https://the-medi-lab.vercel.app/pages/terms.html</loc>
-       <lastmod>2026-08-01T19:44:57+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.8000</priority>
+    <loc>https://the-medi-lab.vercel.app/pages/about.html</loc>
+    <lastmod>2026-01-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
+
   <url>
-       <loc>https://the-medi-lab.vercel.app/pages/privacy.html</loc>
-       <lastmod>2026-08-01T19:44:57+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.8000</priority>
+    <loc>https://the-medi-lab.vercel.app/pages/contact.html</loc>
+    <lastmod>2026-01-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
   </url>
-  <url>
-       <loc>https://the-medi-lab.vercel.app/pages/service.html</loc>
-       <lastmod>2026-08-01T19:44:57+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://the-medi-lab.vercel.app/home.html</loc>
-       <lastmod>2026-08-01T19:44:57+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://the-medi-lab.vercel.app/pages/contact.html</loc>
-       <lastmod>2026-08-01T19:44:57+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://the-medi-lab.vercel.app/pages/expertteam.html</loc>
-       <lastmod>2026-08-01T19:44:57+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://the-medi-lab.vercel.app/pages/healthcheckup.html</loc>
-       <lastmod>2026-08-01T19:44:57+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://the-medi-lab.vercel.app/pages/homecollection.html</loc>
-       <lastmod>2026-08-01T19:44:57+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://the-medi-lab.vercel.app/pages/fastresult.html</loc>
-       <lastmod>2026-08-01T19:44:57+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://the-medi-lab.vercel.app/pages/affordablepricing.html</loc>
-       <lastmod>2026-08-01T19:44:57+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://the-medi-lab.vercel.app/pages/basiccheckup.html</loc>
-       <lastmod>2026-08-01T19:44:57+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://the-medi-lab.vercel.app/pages/premiumhealth.html</loc>
-       <lastmod>2026-08-01T19:44:57+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://the-medi-lab.vercel.app/pages/womenheath.html</loc>
-       <lastmod>2026-08-01T19:44:57+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://the-medi-lab.vercel.app/pages/advancetech.html</loc>
-       <lastmod>2026-08-01T19:44:57+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://the-medi-lab.vercel.app/pages/about.html</loc>
-       <lastmod>2026-08-01T19:44:57+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-     <loc>https://the-medi-lab.vercel.app/pages/schedule-your-payment.html</loc>
-       <lastmod>2026-08-01T19:44:57+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.4096</priority>
-  </url>
+
 </urlset>

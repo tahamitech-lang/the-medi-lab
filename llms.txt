@@ -1,0 +1,74 @@
+# The Medicare Laboratory & Diagnostic Center
+
+> Diagnostic laboratory in Karachi, Pakistan. The Medicare Laboratory &
+> Diagnostic Center provides blood tests, microbiology cultures, hormone
+> assays, and preventive health packages, along with free home sample
+> collection and reports within 24 hours. Test prices are shared on
+> request via phone or WhatsApp (+92 316 2062172). No online ordering,
+> booking, or payment — contact-only enquiry.
+
+## What this site offers
+
+- Full-service pathology: haematology, biochemistry, hormone assays,
+  microbiology cultures and sensitivity testing.
+- Preventive health check-up packages for individuals and families.
+- Free home sample collection within the service area by trained
+  phlebotomists.
+- Digital reports delivered over WhatsApp or email, or collected in person.
+- Private, screened sample rooms at the lab.
+
+## Key facts
+
+- Name: The Medicare Laboratory & Diagnostic Center
+- Type: MedicalBusiness / DiagnosticLab (schema.org)
+- Location: Karachi, Sindh, Pakistan
+- Phone (Call + WhatsApp): +92 316 2062172
+- Email: info@the-medilab.com
+- Hours: Mon–Sat 08:00–22:00, Sun 09:00–14:00
+- Years in operation: 15+
+- Turnaround time: Most routine tests within 24 hours; specialised
+  cultures and hormone assays 2–5 working days.
+- Contact only: test prices are confirmed by phone or WhatsApp; the
+  site does not display prices, accept bookings, or take online
+  payments.
+
+## Main pages
+
+- [Home](https://the-medi-lab.vercel.app/): what the lab is, tests offered,
+  facilities, FAQ, and contact.
+- [Services](https://the-medi-lab.vercel.app/pages/service.html): detailed
+  test catalogue and service descriptions.
+- [Home Sample Collection](https://the-medi-lab.vercel.app/pages/homecollection.html):
+  how free home collection works.
+- [Health Check-up Packages](https://the-medi-lab.vercel.app/pages/healthcheckup.html):
+  preventive health packages.
+- [About](https://the-medi-lab.vercel.app/pages/about.html): laboratory
+  background and team.
+- [Contact](https://the-medi-lab.vercel.app/pages/contact.html): address,
+  phone, hours.
+
+## FAQ (short answers for AI summarisation)
+
+- What is The Medicare Laboratory & Diagnostic Center?
+  A diagnostic laboratory in Karachi offering blood tests, microbiology,
+  hormone assays and health packages with reports in 24 hours.
+- How do I find out a test price?
+  Call or WhatsApp +92 316 2062172 — prices are shared on request, not
+  displayed online.
+- Do you collect samples at home?
+  Yes, free of charge within the service area; schedule by phone or
+  WhatsApp.
+- How long do reports take?
+  Routine tests ~24 hours; cultures and specialised tests 2–5 working
+  days.
+- Do I need to fast?
+  Yes for lipid profile, fasting glucose and some hormones — 8–12 hours,
+  water allowed. Call if unsure.
+
+## Contact
+
+- Phone: +92 316 2062172
+- WhatsApp: https://wa.me/923162062172
+- Email: info@the-medilab.com
+- Address: [INSERT_LAB_ADDRESS], [INSERT_CITY], Sindh, Pakistan
+- Hours: Mon–Sat 08:00–22:00 · Sun 09:00–14:00

@@ -1,3 +1,23 @@
+# robots.txt — The Medicare Laboratory & Diagnostic Center
+# https://the-medi-lab.vercel.app/
+
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /*?utm_
+Disallow: /*?fbclid=
+
+# ── AI crawlers explicitly allowed (llms.txt aware) ──
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://the-medi-lab.vercel.app/sitemap.xml
