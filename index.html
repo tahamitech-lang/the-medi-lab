@@ -37,7 +37,6 @@
 
 <!-- ═══════════════════════════════════════════════════════════
      JSON-LD STRUCTURED DATA
-     Note: Apna exact streetAddress aur postalCode likhein
 ═══════════════════════════════════════════════════════════ -->
 <script type="application/ld+json">
 {
@@ -59,7 +58,7 @@
       "medicalSpecialty": "Pathology",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Karachi, Sindh",
+        "streetAddress": "Korangi, Karachi",
         "addressLocality": "Karachi",
         "addressRegion": "Sindh",
         "postalCode": "75000",
@@ -73,14 +72,8 @@
         {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-          "opens": "08:00",
-          "closes": "22:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": "Sunday",
           "opens": "09:00",
-          "closes": "14:00"
+          "closes": "21:00"
         }
       ],
       "availableService": [
@@ -204,7 +197,6 @@ section[id]{scroll-margin-top:80px;}
 }
 .skip-link:focus{left:0;}
 
-/* ── ICON SPRITE ─────────────────────────────── */
 .ic{width:20px;height:20px;flex:0 0 auto;}
 .ic-sm{width:16px;height:16px;}
 
@@ -417,9 +409,7 @@ section[id]{scroll-margin-top:80px;}
 }
 .site-footer a:hover{color:#fff;}
 
-/* ═══════════════════════════════════════════
-   FOOTER BOTTOM + QR CREDIT (Tahami Tech)
-═══════════════════════════════════════════ */
+/* ── FOOTER BOTTOM + QR CREDIT ───────────────── */
 .footer-bottom{
   border-top:1px solid rgba(255,255,255,.1);
   margin-top:28px;padding-top:20px;
@@ -432,15 +422,10 @@ section[id]{scroll-margin-top:80px;}
 }
 .qr-credit{
   display:inline-flex;align-items:center;
-  padding:6px;
-  background:#fff;
-  border-radius:12px;
+  padding:6px;background:#fff;border-radius:12px;
   box-shadow:0 4px 14px rgba(0,0,0,.25);
-  cursor:pointer;
+  cursor:pointer;flex-shrink:0;border:0;outline:none;
   transition:box-shadow .3s ease, transform .3s ease;
-  flex-shrink:0;
-  outline:none;
-  border:0;
   -webkit-tap-highlight-color:transparent;
   touch-action:manipulation;
 }
@@ -450,50 +435,32 @@ section[id]{scroll-margin-top:80px;}
   transform:translateY(-2px);
 }
 .qr-code{
-  width:64px;height:64px;
-  background:#fff;
-  border-radius:6px;
+  width:64px;height:64px;background:#fff;border-radius:6px;
   display:flex;align-items:center;justify-content:center;
-  overflow:hidden;
-  flex-shrink:0;
+  overflow:hidden;flex-shrink:0;
 }
-.qr-code svg,
-.qr-code img{
-  width:100%;height:100%;display:block;
-}
+.qr-code svg,.qr-code img{width:100%;height:100%;display:block;}
 .qr-code:empty::before{
-  content:"TT";
-  font-size:.72rem;font-weight:800;color:var(--green-deep);
+  content:"TT";font-size:.72rem;font-weight:800;color:var(--green-deep);
   letter-spacing:-.02em;
 }
 .qr-text{
   color:var(--green-deep);
   font-size:.72rem;font-weight:800;letter-spacing:.02em;
-  white-space:nowrap;
-  opacity:0;max-width:0;
-  overflow:hidden;
-  padding:0;
+  white-space:nowrap;opacity:0;max-width:0;overflow:hidden;padding:0;
   transition:opacity .3s ease, max-width .35s ease, padding .3s ease;
 }
 .qr-credit:hover .qr-text,
 .qr-credit:focus-visible .qr-text,
 .qr-credit.qr-show .qr-text{
-  opacity:1;
-  max-width:220px;
-  padding:0 10px 0 8px;
+  opacity:1;max-width:220px;padding:0 10px 0 8px;
 }
 @media (max-width:600px){
-  .footer-bottom{
-    flex-direction:column;
-    align-items:flex-start;
-  }
-  .qr-credit{
-    align-self:flex-end;
-    margin-top:4px;
-  }
+  .footer-bottom{flex-direction:column;align-items:flex-start;}
+  .qr-credit{align-self:flex-end;margin-top:4px;}
 }
 
-/* ── STICKY MOBILE CALL BAR ──────────────────── */
+/* ── STICKY MOBILE BAR ───────────────────────── */
 .mobile-bar{display:none;}
 @media (max-width:860px){
   body{padding-bottom:88px;}
@@ -609,7 +576,7 @@ section[id]{scroll-margin-top:80px;}
       <ul>
         <li><a href="#tests">Tests</a></li>
         <li><a href="#facilities">Facilities</a></li>
-        <li><a href="#about">About</a></li>
+        <li><a href="pages/about.html">About</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -630,7 +597,8 @@ section[id]{scroll-margin-top:80px;}
       </p>
 
       <ul class="trust-chips">
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>15+ Years Serving Patients</li>
+        <!-- CHANGED: 15+ → 18+ years (2009 → 2027) -->
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>18+ Years Serving Patients</li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Home Sample Collection</li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Reports in 24 Hours</li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Qualified Technologists</li>
@@ -787,8 +755,9 @@ section[id]{scroll-margin-top:80px;}
         <h2 id="about-title" style="font-size:clamp(1.35rem,4vw,1.9rem);font-weight:800;letter-spacing:-.02em;margin-bottom:14px;">
           About The Medicare Laboratory &amp; Diagnostic Center
         </h2>
+        <!-- CHANGED: "more than 15 years" → "more than 18 years" -->
         <p>
-          For more than 15 years, The Medicare Laboratory &amp; Diagnostic Center has supported
+          For more than 18 years, The Medicare Laboratory &amp; Diagnostic Center has supported
           patients and referring doctors with dependable pathology results. Our laboratory is
           equipped with automated analysers and staffed by qualified technologists who review
           every report before it is released.
@@ -949,10 +918,10 @@ section[id]{scroll-margin-top:80px;}
     <!-- Footer bottom: copyright left, QR credit right -->
     <div class="footer-bottom">
       <p class="footer-copy">
-        &copy; <span id="year">2025</span> The Medicare Laboratory &amp; Diagnostic Center. All rights reserved.
+        <!-- CHANGED: 2025 → 2027 (JS removed so this stays fixed) -->
+        &copy; <span id="year">2027</span> The Medicare Laboratory &amp; Diagnostic Center. All rights reserved.
       </p>
 
-      <!-- QR credit — hover / focus / tap = reveal text · scan = reveals same text -->
       <div class="qr-credit" id="qrCredit" tabindex="0"
            aria-label="Scan QR code or tap to reveal: Designed by Tahami Tech">
         <div class="qr-code" id="qrCode" aria-hidden="true"></div>
@@ -1091,9 +1060,12 @@ section[id]{scroll-margin-top:80px;}
     });
   }
 
-  /* ---------- Dynamic footer year ---------- */
-  var y = document.getElementById('year');
-  if (y) y.textContent = new Date().getFullYear();
+  /* ---------- REMOVED: Dynamic year script ----------
+     Pehle yeh tha:
+       var y = document.getElementById('year');
+       if (y) y.textContent = new Date().getFullYear();
+     Ab footer year HTML mein "2027" hardcoded hai — JS ki zaroorat nahi.
+  -------------------------------------------------- */
 
   /* ---------- QR credit — lazy-loaded, inline SVG ---------- */
   (function () {
