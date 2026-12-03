@@ -6,6 +6,13 @@
 ═══════════════════════════════════════════════════ */
 
 (function () {
+  var skipInitialLoader = false;
+  try {
+    skipInitialLoader = window.sessionStorage.getItem('skipInitialLoaderOnce') === '1';
+    if (skipInitialLoader) window.sessionStorage.removeItem('skipInitialLoaderOnce');
+  } catch (error) {
+    console.warn('Could not read the initial loader preference.', error);
+  }
 
   /* ── 1. Google Fonts: Inter ── */
   if (!document.querySelector('link[href*="Inter"]')) {
@@ -209,17 +216,6 @@
     }
     #_stt:hover::after { opacity: 0.6; }
 
-    /* ── Navbar glass on scroll (Ultra Premium) ── */
-    nav { transition: background .6s, box-shadow .6s, padding .6s, backdrop-filter .6s !important; }
-    nav.nav-scrolled {
-      background: rgba(10,28,8,.95) !important;
-      backdrop-filter: blur(28px) !important;
-      -webkit-backdrop-filter: blur(28px) !important;
-      box-shadow: 0 4px 48px rgba(0,0,0,.6), 0 1px 0 rgba(79,240,84,.06) inset !important;
-      padding: .4rem 0 !important;
-      border-bottom: 1px solid rgba(79,240,84,.06) !important;
-    }
-
     /* ── Logo image glow (Ultra Premium) ── */
     .logo-img {
       border: 2px solid rgba(79,240,84,.4) !important;
@@ -384,6 +380,7 @@
   /* ── 5. Inject Ultra Premium Loading Screen ── */
   var loader = document.createElement('div');
   loader.id = '_loader';
+  if (skipInitialLoader) loader.classList.add('hidden');
   loader.innerHTML = `
     <div class="loader-wrap">
       <div class="glow-ring"></div>
@@ -409,9 +406,11 @@
   });
 
   /* ── 7. Hide loader after 1.2 seconds ── */
-  var loaderTimeout = setTimeout(function () {
-    loader.classList.add('hidden');
-  }, 1200);
+  if (!skipInitialLoader) {
+    setTimeout(function () {
+      loader.classList.add('hidden');
+    }, 1200);
+  }
 
   function onReady(callback) {
     if (document.readyState !== 'loading') return callback();
@@ -506,10 +505,7 @@
     }
 
     /* ── 9. Navbar scroll + stt visibility ── */
-    var nav = document.querySelector('nav');
     function refreshNavState() {
-      if (!nav) nav = document.querySelector('nav');
-      if (nav) nav.classList.toggle('nav-scrolled', window.scrollY > 60);
       stt.classList.toggle('show', window.scrollY > 400);
     }
 
@@ -540,68 +536,73 @@
       });
     });
 
-    /* ── 12. FIXED: Loading on link click ── */
+    /* ── 12. Route navigations through the dedicated loading page ── */
     var isNavigating = false;
 
-    document.querySelectorAll('a[href]').forEach(function (link) {
-      var href = link.getAttribute('href');
-      if (!href) return;
-      var trimmed = href.trim();
+    function navigateWithLoader(target) {
+      if (isNavigating) return;
+      isNavigating = true;
+      var loadingUrl = new URL('../pages/loading.html', window.location.href);
+      loadingUrl.searchParams.set('to', target.href);
+      window.location.assign(loadingUrl.href);
+    }
+
+    document.addEventListener('click', function (event) {
       if (
-        trimmed === '' ||
-        trimmed.startsWith('#') ||
-        trimmed.startsWith('mailto:') ||
-        trimmed.startsWith('tel:') ||
-        trimmed.startsWith('javascript:') ||
-        trimmed.toLowerCase().includes('loading.html') ||
-        trimmed.toLowerCase().includes('home.html') && trimmed.startsWith('#')
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
       ) return;
 
-      try {
-        var url = new URL(trimmed, window.location.href);
-        if (url.origin !== window.location.origin) return;
-        if (!url.pathname.toLowerCase().endsWith('.html') && !url.pathname.toLowerCase().endsWith('/')) {
-          // Allow links without .html (like home)
-        }
-      } catch (_) { return; }
+      var clicked = event.target.nodeType === 1 ? event.target : event.target.parentElement;
+      if (!clicked) return;
+      var link = clicked.closest('a[href]');
 
-      link.addEventListener('click', function (event) {
-        // Prevent multiple simultaneous navigations
-        if (isNavigating) {
-          event.preventDefault();
+      if (link) {
+        if (
+          link.hasAttribute('download') ||
+          (link.target && link.target !== '_self')
+        ) return;
+
+        var href = link.getAttribute('href');
+        if (!href || href.trim() === '' || href.trim().startsWith('#')) return;
+
+        var target;
+        try {
+          target = new URL(href, window.location.href);
+        } catch (_) {
           return;
         }
-
-        // Check if link is a CTA or package button that already shows alert
-        if (this.classList.contains('cta-btn') || this.classList.contains('package-btn')) {
-          // These have their own onclick handlers
-          return;
-        }
-
-        // Check if link has inline onclick
-        if (this.hasAttribute('onclick')) {
-          // Let inline onclick handle it
-          return;
-        }
+        if (
+          target.origin !== window.location.origin ||
+          !/^https?:$/.test(target.protocol) ||
+          target.pathname === new URL('../pages/loading.html', window.location.href).pathname
+        ) return;
 
         event.preventDefault();
-        isNavigating = true;
+        event.stopImmediatePropagation();
+        navigateWithLoader(target);
+        return;
+      }
 
-        // Show loader
-        loader.classList.remove('hidden');
+      var button = clicked.closest('button[onclick], input[onclick]');
+      if (!button || button.disabled || button.type === 'submit') return;
+      var locationMatch = button.getAttribute('onclick').match(
+        /(?:window\.)?location(?:\.href)?\s*=\s*(['"])(.*?)\1/i
+      );
+      if (!locationMatch) return;
 
-        // Clear any existing timeout
-        if (window._navTimeout) {
-          clearTimeout(window._navTimeout);
-        }
-
-        // Navigate after 1.2 seconds
-        window._navTimeout = setTimeout(function () {
-          window.location.href = trimmed;
-          isNavigating = false;
-        }, 1200);
-      });
-    });
+      try {
+        var buttonTarget = new URL(locationMatch[2], window.location.href);
+        if (buttonTarget.origin !== window.location.origin) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        navigateWithLoader(buttonTarget);
+      } catch (_) { return; }
+    }, true);
 
     /* ── 13. Handle back button ── */
     window.addEventListener('pageshow', function(event) {

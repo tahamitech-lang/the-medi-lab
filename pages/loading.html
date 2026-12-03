@@ -1,308 +1,239 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Loading — The Medicare Laboratory</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0f4d08">
+<title>Loading — The Medicare Laboratory &amp; Diagnostic Center</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<!-- ═══ FAVICONS (same as index) ═══ -->
+<link rel="icon" href="/images/logo-icon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/images/logo-icon.png">
 
-    body {
-      width: 100%;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-      background: radial-gradient(ellipse at center, #0f1f0e 0%, #060d05 100%);
-    }
+<style>
+:root{
+  --green:#2d970d;
+  --green-dark:#1f6e09;
+  --green-deep:#0f4d08;
+  --green-light:#9be88a;
+  --ink:#12200e;
+  --soft:#f4faf2;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:linear-gradient(165deg,#1f6e09 0%,#0f4d08 62%,#0a3305 100%);
+  color:#fff;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
 
-    .loader-container {
-      text-align: center;
-      position: relative;
-    }
+/* ── DECORATIVE GLOW ─────────────────────────── */
+body::before,
+body::after{
+  content:"";
+  position:fixed;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:0;
+  filter:blur(80px);
+}
+body::before{
+  width:420px;height:420px;
+  top:-120px;right:-120px;
+  background:radial-gradient(circle,rgba(155,232,138,.28),transparent 70%);
+}
+body::after{
+  width:360px;height:360px;
+  bottom:-120px;left:-120px;
+  background:radial-gradient(circle,rgba(155,232,138,.18),transparent 70%);
+}
 
-    /* ── Scientist Image ── */
-    .scientist {
-      width: 420px;
-      max-width: 90%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-      animation: float 2.5s ease-in-out infinite;
-      filter: drop-shadow(0 0 40px rgba(79, 240, 84, 0.06));
-    }
+/* ── LOADER CARD ─────────────────────────────── */
+.loader{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:380px;
+  text-align:center;
+}
 
-    @keyframes float {
-      0% { transform: translateY(0px); }
-      50% { transform: translateY(-14px); }
-      100% { transform: translateY(0px); }
-    }
+/* ── LOGO + RING ─────────────────────────────── */
+.logo-wrap{
+  position:relative;
+  width:132px;
+  height:132px;
+  margin:0 auto 26px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
 
-    /* ── Loading Text ── */
-    .loading-text {
-      margin-top: 24px;
-      color: #fff;
-      font-size: 42px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-shadow: 0 0 20px rgba(79, 240, 84, 0.15);
-      animation: textPulse 1.2s ease-in-out infinite;
-    }
-    .loading-text .green {
-      background: linear-gradient(135deg, #4ff054, #2d970d);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
+/* Outer rotating ring — two halves in different speeds */
+.logo-wrap::before,
+.logo-wrap::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:3px solid transparent;
+}
+.logo-wrap::before{
+  border-top-color:var(--green-light);
+  border-right-color:rgba(155,232,138,.35);
+  animation:spin 1.5s linear infinite;
+}
+.logo-wrap::after{
+  inset:10px;
+  border-bottom-color:var(--green-light);
+  border-left-color:rgba(155,232,138,.35);
+  animation:spin 2s linear infinite reverse;
+}
+@keyframes spin{
+  to{transform:rotate(360deg);}
+}
 
-    @keyframes textPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.7; transform: scale(0.98); }
-    }
+/* Inner pulsing circle behind the logo */
+.logo-wrap .halo{
+  position:absolute;
+  inset:20px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(155,232,138,.28),transparent 70%);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(.9);opacity:.5;}
+  50%{transform:scale(1.15);opacity:.9;}
+}
 
-    /* ── Progress Bar ── */
-    .progress-wrap {
-      width: 380px;
-      max-width: 85%;
-      margin: 28px auto 0;
-      position: relative;
-    }
+/* The actual logo image */
+.logo-wrap img{
+  position:relative;
+  z-index:2;
+  width:78px;
+  height:78px;
+  border-radius:50%;
+  object-fit:contain;
+  background:#fff;
+  padding:6px;
+  box-shadow:0 8px 32px rgba(0,0,0,.35),0 0 0 4px rgba(255,255,255,.06);
+  animation:breathe 2.4s ease-in-out infinite;
+}
+@keyframes breathe{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.06);}
+}
 
-    .progress-bar {
-      width: 100%;
-      height: 6px;
-      border-radius: 10px;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(79, 240, 84, 0.08);
-      box-shadow: inset 0 0 20px rgba(79, 240, 84, 0.02);
-    }
+/* ── BRAND NAME ──────────────────────────────── */
+.brand-name{
+  font-size:1.1rem;
+  font-weight:800;
+  letter-spacing:-.01em;
+  margin-bottom:4px;
+  color:#fff;
+}
+.brand-sub{
+  font-size:.78rem;
+  font-weight:500;
+  color:rgba(255,255,255,.7);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  margin-bottom:28px;
+}
 
-    .progress-fill {
-      width: 0%;
-      height: 100%;
-      border-radius: 10px;
-      background: linear-gradient(90deg, #2d970d, #4ff054, #2d970d);
-      background-size: 200% 100%;
-      animation: progressAnim 1.8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-      box-shadow: 0 0 30px rgba(79, 240, 84, 0.15);
-    }
+/* ── FADE-OUT STATE ──────────────────────────── */
+.loader.done{
+  animation:fadeOut .5s ease forwards;
+}
+@keyframes fadeOut{
+  to{opacity:0;transform:scale(1.04);}
+}
 
-    @keyframes progressAnim {
-      0% { width: 0%; background-position: 0% 0%; }
-      50% { width: 72%; background-position: 50% 0%; }
-      100% { width: 100%; background-position: 100% 0%; }
-    }
-
-    .progress-label {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 10px;
-      color: rgba(255, 255, 255, 0.2);
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .progress-label .percent {
-      color: rgba(79, 240, 84, 0.5);
-      font-size: 0.75rem;
-    }
-
-    /* ── Loading Dots ── */
-    .dot-group {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 24px;
-    }
-
-    .dot-group .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: rgba(79, 240, 84, 0.06);
-      transition: all 0.3s ease;
-      animation: dotPulse 1.6s ease-in-out infinite;
-    }
-
-    .dot-group .dot:nth-child(2) { animation-delay: 0.2s; }
-    .dot-group .dot:nth-child(3) { animation-delay: 0.4s; }
-    .dot-group .dot:nth-child(4) { animation-delay: 0.6s; }
-    .dot-group .dot:nth-child(5) { animation-delay: 0.8s; }
-
-    @keyframes dotPulse {
-      0%, 100% { 
-        background: rgba(79, 240, 84, 0.06); 
-        transform: scale(1); 
-      }
-      50% { 
-        background: #4ff054; 
-        transform: scale(1.5); 
-        box-shadow: 0 0 20px rgba(79, 240, 84, 0.15);
-      }
-    }
-
-    /* ── Brand Tag ── */
-    .brand-tag {
-      position: absolute;
-      bottom: 40px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: rgba(255, 255, 255, 0.06);
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 600px) {
-      .scientist { width: 280px; }
-      .loading-text { font-size: 28px; }
-      .progress-wrap { width: 280px; }
-    }
-
-    @media (max-width: 400px) {
-      .scientist { width: 200px; }
-      .loading-text { font-size: 22px; }
-      .progress-wrap { width: 220px; }
-    }
-  </style>
+/* ── REDUCED MOTION ──────────────────────────── */
+@media (prefers-reduced-motion:reduce){
+  .logo-wrap::before,
+  .logo-wrap::after,
+  .logo-wrap .halo,
+  .logo-wrap img{
+    animation:none !important;
+  }
+  .logo-wrap::before{
+    border-color:rgba(155,232,138,.5);
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <div class="loader-container">
+<main class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading The Medicare Laboratory">
 
-    <!-- Scientist Image -->
-    <img src="../images/loading lab.png" class="scientist" alt="Loading lab">
-
-    <!-- Loading Text -->
-    <div class="loading-text">
-      Loading <span class="green">Laboratory...</span>
-    </div>
-
-    <!-- Progress Bar -->
-    <div class="progress-wrap">
-      <div class="progress-bar">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-      <div class="progress-label">
-        <span>Preparing</span>
-        <span class="percent" id="percentText">0%</span>
-      </div>
-    </div>
-
-    <!-- Dots -->
-    <div class="dot-group">
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-    </div>
-
-    <!-- Brand Tag -->
-    <div class="brand-tag">The Medicare Laboratory</div>
-
+  <!-- Rotating ring + breathing logo -->
+  <div class="logo-wrap">
+    <span class="halo" aria-hidden="true"></span>
+    <img src="/images/logo-icon.png"
+         width="78" height="78"
+         alt="The Medicare Laboratory &amp; Diagnostic Center logo">
   </div>
 
-  <script>
-    (function() {
-      console.log("🟢 Premium Loading Screen Initialized");
+  <!-- Brand text -->
+  <h1 class="brand-name">The Medicare Laboratory</h1>
+  <p class="brand-sub">&amp; Diagnostic Center</p>
 
-      // ── Progress bar counter ──
-      var fill = document.getElementById('progressFill');
-      var percentText = document.getElementById('percentText');
-      var startTime = Date.now();
-      var duration = 1800; // 1.8 seconds
+</main>
 
-      function updateProgress() {
-        var elapsed = Date.now() - startTime;
-        var progress = Math.min(elapsed / duration, 1);
-        var percent = Math.round(progress * 100);
-        if (percentText) percentText.textContent = percent + '%';
-        if (percent >= 100) return;
-        requestAnimationFrame(updateProgress);
-      }
-      updateProgress();
+<script>
+(function () {
+  'use strict';
 
-      // ── Get target URL from URL params ──
-      var params = new URLSearchParams(window.location.search);
-      var target = params.get('target');
+  var loaderEl     = document.getElementById('loader');
 
-      // ── Also check hash for target ──
-      if (!target && window.location.hash) {
-        var hash = window.location.hash.replace('#', '');
-        if (hash.startsWith('?')) {
-          var hashParams = new URLSearchParams(hash.substring(1));
-          target = hashParams.get('target');
-        }
-      }
+  /* Show the loader for 1.3 seconds, then continue to the requested page. */
+  function finish() {
+    if (finished) return;
+    finished = true;
+    loaderEl.classList.add('done');
+    try {
+      window.sessionStorage.setItem('skipInitialLoaderOnce', '1');
+    } catch (error) {
+      console.warn('Could not skip the next page loader.', error);
+    }
+    window.location.replace(target.href);
+  }
 
-      // ── Clean URL for history ──
-      if (window.history && window.history.replaceState) {
-        var cleanUrl = window.location.pathname;
-        window.history.replaceState({}, document.title, cleanUrl);
-      }
+  /* Only allow redirects to this site. Direct visits return to the homepage. */
+  var params  = new URLSearchParams(window.location.search);
+  var target;
+  var finished = false;
+  try {
+    target = new URL(params.get('to') || '../index.html', window.location.href);
+    if (target.origin !== window.location.origin) {
+      target = new URL('../index.html', window.location.href);
+    }
+  } catch (e) {
+    target = new URL('../index.html', window.location.href);
+  }
 
-      // ── Redirect to target after delay ──
-      if (target) {
-        // Decode target if encoded
-        try {
-          target = decodeURIComponent(target);
-        } catch (_) {}
+  window.setTimeout(finish, 1300);
 
-        console.log('🎯 Redirecting to:', target);
-
-        // Ensure target is a valid URL
-        try {
-          var testUrl = new URL(target, window.location.origin);
-          setTimeout(function() {
-            window.location.replace(testUrl.href);
-          }, 1800);
-        } catch (_) {
-          console.warn('⚠️ Invalid target URL:', target);
-          // Fallback: try to navigate anyway
-          setTimeout(function() {
-            window.location.replace(target);
-          }, 1800);
-        }
-      } else {
-        console.log('ℹ️ No target specified, staying on loading page');
-        // If no target, go to home after 2 seconds
-        setTimeout(function() {
-          window.location.replace('../home.html');
-        }, 2000);
-      }
-
-      // ── Prevent back button from showing loading again ──
-      window.addEventListener('pageshow', function(event) {
-        if (event.persisted) {
-          // Page loaded from cache (back button)
-          console.log('🔄 Page restored from cache, redirecting to home');
-          window.location.replace('../home.html');
-        }
-      });
-
-      // ── Also handle popstate (back/forward) ──
-      window.addEventListener('popstate', function() {
-        console.log('⏪ Popstate detected, redirecting to home');
-        window.location.replace('../home.html');
-      });
-
-    })();
-  </script>
+  /* Preload the destination while the loading screen is visible. */
+  try {
+    var preload = document.createElement('link');
+    preload.rel  = 'prefetch';
+    preload.href = target.href;
+    preload.as   = 'document';
+    document.head.appendChild(preload);
+  } catch (e) { /* prefetch is optional */ }
+})();
+</script>
 
 </body>
 </html>
